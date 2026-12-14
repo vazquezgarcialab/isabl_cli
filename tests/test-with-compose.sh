@@ -55,7 +55,7 @@ if [ "$SKIP_BUILD" = false ]; then
    sleep 30
 fi
 
-cd $CLI_DIR && pytest -vs tests/ --cov=isabl_cli || (
+cd $CLI_DIR && pytest -vs tests/ --cov=isabl_cli --cov-report=term --cov-report=xml || (
    # print django logs if tests fail
    cd $API_DIR && docker compose logs django && exit 1
 )
